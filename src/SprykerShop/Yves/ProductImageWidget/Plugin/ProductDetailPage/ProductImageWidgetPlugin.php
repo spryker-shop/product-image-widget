@@ -16,16 +16,31 @@ use SprykerShop\Yves\ProductDetailPage\Dependency\Plugin\ProductImageWidget\Prod
  */
 class ProductImageWidgetPlugin extends AbstractWidgetPlugin implements ProductImageWidgetPluginInterface
 {
+    /**
+     * {@inheritDoc}
+     *
+     * @api
+     */
     public function initialize(ProductViewTransfer $productViewTransfer): void
     {
         $this->addParameter('product', $productViewTransfer);
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * @api
+     */
     public static function getName(): string
     {
         return static::NAME;
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * @api
+     */
     public static function getTemplate(): string
     {
         return '@ProductImageWidget/views/image-slider/image-slider.twig';
